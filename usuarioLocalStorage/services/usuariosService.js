@@ -4,12 +4,14 @@ import { guardar, obtener } from "../storage/localStorage";
 const CLAVE = "usuarios";
 
 export const validarUsuario = (nombre, edad) => {
-  if (!nombre || nombre.trim().length < 5) {
-    return { ok: false, mensaje: "El nombre debe tener al menos 5 letras." };
+  const nombreVacio = !nombre || nombre.trim() === "";
+  const edadVacia = !edad || String(edad).trim() === "";
+
+  if (nombreVacio || edadVacia) {
+    return { ok: false, mensaje: "Los campos son obligatorios." };
   }
-  const edadNum = Number(edad);
-  if (!edad || !Number.isInteger(edadNum) || edadNum < 1 || edadNum > 120) {
-    return { ok: false, mensaje: "La edad debe ser un número entero entre 1 y 120." };
+  if (isNaN(Number(edad)) || Number(edad) <= 0) {
+    return { ok: false, mensaje: "La edad debe ser un número mayor a 0." };
   }
   return { ok: true, mensaje: "" };
 };
