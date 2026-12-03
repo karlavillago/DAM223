@@ -15,9 +15,6 @@ const actualizarUsuario=()=>{
     )
 }
 
-
-
-
    // Estado para mostrar u ocultar el modal
   const [modalVisible, setModalVisible] = useState(false);
 
